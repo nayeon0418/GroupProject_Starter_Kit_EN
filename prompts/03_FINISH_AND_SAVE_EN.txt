@@ -1,0 +1,1 @@
+Summarize what we actually did, checked and could not confirm today. Show proposed changes to 00_HOME.md and 03_TASKS.md, a new 04_WORKLOG.md entry and any relevant output updates. Wait for my approval, then save them. Leave the next task and its actual owner, or mark the owner UNASSIGNED.

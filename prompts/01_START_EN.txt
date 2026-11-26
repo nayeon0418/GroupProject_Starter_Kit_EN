@@ -1,0 +1,17 @@
+[Context]
+The folder Practice_Campus_Global in this workspace contains the sample folders and files that our team will maintain and submit for this semester's group project. We are Group 3. Read the sample files and working rules first.
+
+[Goal]
+Keep the original unchanged. Create a separate copy named Group_3_JachwiNanum next to the sample and adapt it into an English starter workspace for our team.
+
+[Project context]
+Our idea is Jachwi Nanum: a hyperlocal market that helps people living alone find nearby neighbors to share bulk groceries, household supplies or delivery orders. We are also considering living-alone tips and daily cooking posts. This is an early idea, not a validated business.
+
+[Task]
+Copy every project file and subfolder, including the hidden .agents/ folder. Adapt each file to its purpose: background, proposed scope, tasks, worklog, decisions, evidence plans, roles and initial outputs. Rename a file only if its sample name no longer fits, and tell us. Adapt the sample app into a small fictional example of our idea. Leave major additions as proposals. Keep the documents and app interface in English. Tell us which file to open first and propose one small next task.
+
+[Constraints]
+Do not carry over the sample team's members, interviews, scores or completed work as our results. Use these labels: PROPOSED for undecided content, UNASSIGNED for owners, NEEDS CHECK for unverified claims, NOT RUN for tests not yet performed. Do not modify the original. If you cannot access the files, tell us.
+
+[Workflow and deliverable]
+At each session start, read AGENTS.md, 00_HOME.md, 03_TASKS.md and the latest 04_WORKLOG.md entry. Read CONTEXT, SPEC and evidence when needed. At the end, show proposed updates, wait for our approval, then save actual work, checks, unknowns and the next task. Our final submission is one ZIP of the complete team project folder: all Core MD files, .agents/, decisions/, evidence/, members/ and outputs/ including the app. Do not describe this initial setup as a finished project.

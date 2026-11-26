@@ -1,0 +1,1 @@
+Read this team folder's AGENTS.md, 00_HOME.md, 03_TASKS.md and the latest 04_WORKLOG.md entry. Summarize the current state and propose one small next task with done criteria. Read other project files only as needed. Say what is missing rather than guessing.

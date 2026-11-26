@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TimetablePick · Korea University (Group 9 prototype v0.1)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <span class="tag">FICTIONAL EXAMPLE · Group 9 · fake courses and reviews only</span>
+  <h1>TimetablePick</h1>
+  <p class="sub">Set your constraints and preferences. We'll recommend three conflict-free timetables with reasons.</p>
+
+  <section class="form-section">
+    <h2>Hard constraints</h2>
+
+    <div class="field">
+      <label>Free days (no class at all):</label>
+      <div class="checkrow">
+        <label><input type="checkbox" name="freeDay" value="Mon"> Mon</label>
+        <label><input type="checkbox" name="freeDay" value="Tue"> Tue</label>
+        <label><input type="checkbox" name="freeDay" value="Wed"> Wed</label>
+        <label><input type="checkbox" name="freeDay" value="Thu"> Thu</label>
+        <label><input type="checkbox" name="freeDay" value="Fri"> Fri</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Credit range: <span id="creditLabel">9 – 18</span></label>
+      <div class="rangrow">
+        <input type="range" id="creditMin" min="1" max="21" value="9">
+        <input type="range" id="creditMax" min="1" max="21" value="18">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Must-take course IDs (comma-separated, e.g. CS101, BUSS215):</label>
+      <input type="text" id="mustTake" placeholder="e.g. CS101">
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2>Soft preferences</h2>
+    <div class="checkrow prefs">
+      <label><input type="checkbox" name="pref" value="low-homework"> Less homework</label>
+      <label><input type="checkbox" name="pref" value="no-team-project"> No team projects</label>
+      <label><input type="checkbox" name="pref" value="generous-grading"> Generous grading</label>
+      <label><input type="checkbox" name="pref" value="ai-allowed"> AI use allowed</label>
+      <label><input type="checkbox" name="pref" value="english-taught"> English-taught</label>
+    </div>
+  </section>
+
+  <div class="row">
+    <button id="recommend">Recommend Timetables</button>
+  </div>
+
+  <div id="results"></div>
+</main>
+<script src="data/courses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

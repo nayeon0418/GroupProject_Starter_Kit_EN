@@ -1,0 +1,40 @@
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7f6f3;color:#292724;margin:0}
+main{max-width:820px;margin:40px auto;padding:0 20px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:17px;margin:16px 0 8px;color:#3d3c38}
+.sub{color:#696762;margin:0 0 20px}
+.tag{display:inline-block;background:#f2eee7;border:1px solid #dedad3;border-radius:4px;padding:2px 8px;font-size:13px;color:#7c0019;margin-bottom:12px}
+.form-section{background:#fff;border:1px solid #dedad3;border-radius:8px;padding:16px 20px;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:14px;color:#696762;margin-bottom:4px}
+.checkrow{display:flex;gap:12px;flex-wrap:wrap}
+.checkrow label{font-size:15px;display:flex;align-items:center;gap:4px;cursor:pointer}
+.prefs{gap:14px}
+.rangrow{display:flex;gap:8px}
+input[type="range"]{flex:1}
+input[type="text"]{width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px;border:1px solid #c7c0b7;border-radius:6px}
+.row{margin:16px 0}
+#recommend{font-size:18px;padding:12px 28px;border:0;border-radius:6px;background:#7c0019;color:#fff;cursor:pointer}
+#recommend:hover{background:#9e001f}
+.msg{background:#fff;border:1px dashed #c7c0b7;border-radius:6px;padding:12px 16px;margin-top:12px}
+.timetable-block{background:#fff;border:1px solid #dedad3;border-radius:8px;padding:16px 20px;margin:18px 0}
+.timetable-block h3{margin:0 0 10px;font-size:18px}
+.credit-badge{font-size:13px;background:#e8f4ed;color:#36634f;border-radius:999px;padding:2px 10px;margin-left:8px;font-weight:400}
+/* Timetable grid */
+.tt-grid{border-collapse:collapse;width:100%;margin-bottom:14px;font-size:13px}
+.tt-grid th,.tt-grid td{border:1px solid #dedad3;padding:4px 6px;text-align:center;min-width:60px}
+.tt-grid th{background:#f2eee7;font-weight:600}
+.tt-grid .period-label{background:#f9f8f5;color:#696762;font-size:12px}
+.tt-grid .slot.filled{background:#e8f4ed;color:#36634f;font-weight:600;cursor:default}
+/* Course reason cards */
+.card{background:#fafaf8;border:1px solid #dedad3;border-left:5px solid #36634f;border-radius:6px;padding:10px 14px;margin:8px 0;font-size:14px}
+.card.top-match{border-left-color:#7c0019}
+.cid{font-size:12px;color:#696762}
+.ctitle{font-size:16px;font-weight:600;margin:2px 0}
+.ccred{font-weight:400;color:#696762}
+.cslots{margin:2px 0;color:#3d3c38}
+.cscore{font-weight:600;color:#36634f;margin:2px 0}
+.card.top-match .cscore{color:#7c0019}
+.ctag{color:#555;margin:4px 0;font-size:13px}
+.creview{color:#555;font-style:italic;margin:2px 0;font-size:13px}
+.cgrading{color:#3d3c38;margin-top:4px;font-size:13px}

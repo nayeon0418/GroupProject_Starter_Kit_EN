@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Global · Deadline Helper (prototype v0.2)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <span class="tag">FICTIONAL EXAMPLE · fake data only</span>
+  <h1>Campus Global · Deadline Helper</h1>
+  <p class="sub">Ask about an admin deadline. Answers come only from our notices.</p>
+  <label>Test date (golden tasks use 2026-11-19): <input type="date" id="today" value="2026-11-19"></label>
+  <div class="row">
+    <input id="question" placeholder="e.g. When is the course withdrawal deadline?">
+    <button id="ask">Ask</button>
+  </div>
+  <div class="chips"><span class="chip">course withdrawal</span><span class="chip">visa</span><span class="chip">residence card</span><span class="chip">registration</span></div>
+  <div id="results"></div>
+</main>
+<script src="data/notices.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
