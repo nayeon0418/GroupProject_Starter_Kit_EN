@@ -27,3 +27,16 @@
   match the team's actual plan — team must review and confirm.
 - What you should do next: assign roles, hold a 30-minute team meeting to review 02_SPEC.md,
   then start T-01 properly with a team member as owner.
+
+## 2026-11-27 · Hero design discussion (agent-assisted)
+- Did: reviewed KUration hero (hero.css, hero-scroll.js, index.html).
+  Agent proposed 3 design options: (1) animated timetable graphic on right,
+  (2) serif/Korean typeface contrast, (3) layered background + CTA + carry hero
+  style into the form. No files changed. Answered questions on adding fictional
+  reviews, reverting changes, new filters (e.g. exclude periods), credit input.
+- Checked: code read only. Possible bug at app.js:140 (period shows as
+  "P${s.period}") — NOT RUN in browser.
+- Decided: nothing yet. Hero design to be discussed with team first.
+- Unconfirmed: who built the hero files (NEEDS CHECK); hero not linked to any
+  task in 03_TASKS.md; Google Fonts needs internet vs. "no internet" rule in 00_HOME.md.
+- Next (who): team decides hero option — owner NEEDS CHECK.
