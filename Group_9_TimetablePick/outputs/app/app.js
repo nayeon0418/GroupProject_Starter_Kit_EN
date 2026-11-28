@@ -63,9 +63,10 @@ function recommend() {
     return;
   }
 
-  // Validate must-take IDs
-  const allIds = window.COURSES.map(c => c.id);
-  const badIds = mustTakeIds.filter(id => !allIds.includes(id));
+  // Validate must-take entries: a full section ID ("ECON107-01") or a course code ("ECON107")
+  const codeOf = c => (c.code || c.id).toUpperCase();
+  const sectionsFor = token => window.COURSES.filter(c => c.id.toUpperCase() === token || codeOf(c) === token);
+  const badIds = mustTakeIds.filter(token => sectionsFor(token).length === 0);
   if (badIds.length > 0) {
     out.innerHTML = `<p class="msg">Course ID not found: ${badIds.join(", ")}. Check data/courses.js for available IDs.</p>`;
     return;
@@ -74,20 +75,43 @@ function recommend() {
   // Filter out courses that use a free day — AC-01
   const eligible = window.COURSES.filter(c => !usesFreeDays(c, freeDays));
 
-  const mustCourses = eligible.filter(c => mustTakeIds.includes(c.id));
-  if (mustCourses.length < mustTakeIds.length) {
-    // Some must-take courses were removed by free-day filter
+  // Candidate sections per must-take entry, after the free-day filter, best preference score first
+  const mustOptions = mustTakeIds.map(token =>
+    sectionsFor(token)
+      .filter(c => eligible.includes(c))
+      .map(c => ({ ...c, score: scoreCourse(c, prefs) }))
+      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+  );
+  if (mustOptions.some(opts => opts.length === 0)) {
+    // Every section of some must-take course falls on a free day
     out.innerHTML = '<p class="msg">One or more must-take courses fall on a free day you selected. Try removing a free day or a must-take course.</p>';
     return;
   }
 
-  // Build candidate pool: all eligible courses scored
+  // Pick one section per must-take entry so that the must-takes don't conflict with each other
+  function pickSections(i, chosen) {
+    if (i === mustOptions.length) return chosen;
+    for (const opt of mustOptions[i]) {
+      if (chosen.some(c => codeOf(c) === codeOf(opt))) return pickSections(i + 1, chosen); // same course entered twice
+      const next = [...chosen, opt];
+      if (!isConflictFree(next)) continue;
+      const done = pickSections(i + 1, next);
+      if (done) return done;
+    }
+    return null;
+  }
+  const mustScore = pickSections(0, []);
+  if (!mustScore) {
+    out.innerHTML = '<p class="msg">Your must-take courses overlap in time with each other. Try removing one of them.</p>';
+    return;
+  }
+  const mustCodes = new Set(mustScore.map(codeOf));
+
+  // Build candidate pool: all eligible courses scored (other sections of must-take courses excluded)
   const pool = eligible
-    .filter(c => !mustTakeIds.includes(c.id))   // must-takes are already included
+    .filter(c => !mustCodes.has(codeOf(c)))   // must-takes are already included
     .map(c => ({ ...c, score: scoreCourse(c, prefs) }))
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-
-  const mustScore = mustCourses.map(c => ({ ...c, score: scoreCourse(c, prefs) }));
 
   // Greedy timetable builder: build up to 3 distinct timetables
   const timetables = [];
@@ -100,7 +124,7 @@ function recommend() {
 
     // Extend greedily by preference score
     for (const candidate of pool) {
-      if (selected.find(s => s.id === candidate.id)) continue;
+      if (selected.some(s => codeOf(s) === codeOf(candidate))) continue;   // one section per course
       const tentative = [...selected, candidate];
       if (!isConflictFree(tentative) || totalCredits(tentative) > creditMax) continue;
       selected.push(candidate);
