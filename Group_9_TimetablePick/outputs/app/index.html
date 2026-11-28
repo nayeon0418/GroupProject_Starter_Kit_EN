@@ -65,9 +65,24 @@
 
       <div class="field">
         <label>Credit range: <span id="creditLabel">9 – 18</span></label>
-        <div class="rangrow">
-          <input type="range" id="creditMin" min="1" max="21" value="9">
-          <input type="range" id="creditMax" min="1" max="21" value="18">
+        <div class="stepper-row">
+          <div class="stepper">
+            <span class="stepper-name">Min</span>
+            <input type="number" id="creditMin" min="1" max="21" step="1" value="9" inputmode="numeric" aria-label="Minimum credits">
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" data-target="creditMin" data-step="1" aria-label="Increase minimum credits">▲</button>
+              <button type="button" class="step-btn" data-target="creditMin" data-step="-1" aria-label="Decrease minimum credits">▼</button>
+            </div>
+          </div>
+          <span class="stepper-sep">–</span>
+          <div class="stepper">
+            <span class="stepper-name">Max</span>
+            <input type="number" id="creditMax" min="1" max="21" step="1" value="18" inputmode="numeric" aria-label="Maximum credits">
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" data-target="creditMax" data-step="1" aria-label="Increase maximum credits">▲</button>
+              <button type="button" class="step-btn" data-target="creditMax" data-step="-1" aria-label="Decrease maximum credits">▼</button>
+            </div>
+          </div>
         </div>
       </div>
 

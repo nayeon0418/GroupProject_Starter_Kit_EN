@@ -48,6 +48,7 @@ function totalCredits(list) {
 
 function recommend() {
   const freeDays = [...document.querySelectorAll('input[name="freeDay"]:checked')].map(el => el.value);
+  normalizeCredits(document.activeElement);   // clamp typed credit values before reading them
   const creditMin = parseInt(document.getElementById("creditMin").value);
   const creditMax = parseInt(document.getElementById("creditMax").value);
   const mustTakeRaw = document.getElementById("mustTake").value.trim();
@@ -175,14 +176,50 @@ function buildGrid(courses) {
   return table;
 }
 
-// ── Reactive credit label ────────────────────────────────────────────────────
+// ── Credit steppers (type a number or use ▲/▼) ──────────────────────────────
+
+const CREDIT_LIMIT_MIN = 1;
+const CREDIT_LIMIT_MAX = 21;
+const creditMinEl = document.getElementById("creditMin");
+const creditMaxEl = document.getElementById("creditMax");
+
+function clampCredit(v, fallback) {
+  const n = parseInt(v, 10);
+  if (Number.isNaN(n)) return fallback;
+  return Math.max(CREDIT_LIMIT_MIN, Math.min(CREDIT_LIMIT_MAX, n));
+}
 
 function updateCreditLabel() {
-  const lo = parseInt(document.getElementById("creditMin").value);
-  const hi = parseInt(document.getElementById("creditMax").value);
-  document.getElementById("creditLabel").textContent = `${Math.min(lo, hi)} – ${Math.max(lo, hi)}`;
+  const lo = parseInt(creditMinEl.value, 10);
+  const hi = parseInt(creditMaxEl.value, 10);
+  document.getElementById("creditLabel").textContent =
+    Number.isNaN(lo) || Number.isNaN(hi) ? "–" : `${lo} – ${hi}`;
 }
-document.getElementById("creditMin").addEventListener("input", updateCreditLabel);
-document.getElementById("creditMax").addEventListener("input", updateCreditLabel);
+
+/** Clamp both values to 1–21 and keep min ≤ max. `changed` is the field the user edited. */
+function normalizeCredits(changed) {
+  let lo = clampCredit(creditMinEl.value, 9);
+  let hi = clampCredit(creditMaxEl.value, 18);
+  if (lo > hi) {
+    if (changed === creditMinEl) hi = lo; else lo = hi;
+  }
+  creditMinEl.value = lo;
+  creditMaxEl.value = hi;
+  updateCreditLabel();
+}
+
+for (const el of [creditMinEl, creditMaxEl]) {
+  el.addEventListener("input", updateCreditLabel);        // live label while typing
+  el.addEventListener("change", () => normalizeCredits(el)); // fix on blur / Enter
+}
+
+document.querySelectorAll(".step-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const el = document.getElementById(btn.dataset.target);
+    const step = parseInt(btn.dataset.step, 10);
+    el.value = clampCredit(el.value, el === creditMinEl ? 9 : 18) + step;
+    normalizeCredits(el);
+  });
+});
 
 document.getElementById("recommend").addEventListener("click", recommend);
