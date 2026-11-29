@@ -141,7 +141,7 @@ function recommend() {
 
   // AC-03: no conflict-free result
   if (timetables.length === 0) {
-    out.innerHTML = '<p class="msg">No conflict-free timetable found for your constraints. Try widening your credit range or removing a free day.</p>';
+    out.innerHTML = '<p class="msg">No conflict-free timetable found. Try widening your constraints.</p>';
     return;
   }
 
