@@ -98,6 +98,53 @@
     </section>
 
     <section class="form-section">
+      <h2>Course mix</h2>
+      <p class="section-note">Set the number of <strong>courses</strong> (not credits) for each type — e.g. Major Elective 2 = two Major Elective courses. Leave “Any” to let us choose.</p>
+      <div class="mix-row">
+        <div class="mix-item">
+          <span class="mix-name">Major Elective <span class="mix-ko">전공선택</span></span>
+          <div class="stepper">
+            <input type="number" id="mixElective" class="mix-input" data-category="Major Elective" min="0" max="8" step="1" placeholder="Any" inputmode="numeric" aria-label="Number of Major Elective courses">
+            <div class="stepper-btns">
+              <button type="button" class="step-btn mix-btn" data-target="mixElective" data-step="1" aria-label="More Major Elective courses">▲</button>
+              <button type="button" class="step-btn mix-btn" data-target="mixElective" data-step="-1" aria-label="Fewer Major Elective courses">▼</button>
+            </div>
+          </div>
+        </div>
+        <div class="mix-item">
+          <span class="mix-name">Major Required <span class="mix-ko">전공필수</span></span>
+          <div class="stepper">
+            <input type="number" id="mixRequired" class="mix-input" data-category="Major Required" min="0" max="8" step="1" placeholder="Any" inputmode="numeric" aria-label="Number of Major Required courses">
+            <div class="stepper-btns">
+              <button type="button" class="step-btn mix-btn" data-target="mixRequired" data-step="1" aria-label="More Major Required courses">▲</button>
+              <button type="button" class="step-btn mix-btn" data-target="mixRequired" data-step="-1" aria-label="Fewer Major Required courses">▼</button>
+            </div>
+          </div>
+        </div>
+        <div class="mix-item">
+          <span class="mix-name">General Education <span class="mix-ko">교양</span></span>
+          <div class="stepper">
+            <input type="number" id="mixGeneral" class="mix-input" data-category="General Education" min="0" max="8" step="1" placeholder="Any" inputmode="numeric" aria-label="Number of General Education courses">
+            <div class="stepper-btns">
+              <button type="button" class="step-btn mix-btn" data-target="mixGeneral" data-step="1" aria-label="More General Education courses">▲</button>
+              <button type="button" class="step-btn mix-btn" data-target="mixGeneral" data-step="-1" aria-label="Fewer General Education courses">▼</button>
+            </div>
+          </div>
+        </div>
+        <div class="mix-item">
+          <span class="mix-name">Basic Academic <span class="mix-ko">학문의기초</span></span>
+          <div class="stepper">
+            <input type="number" id="mixBasic" class="mix-input" data-category="Basic Academic Courses" min="0" max="8" step="1" placeholder="Any" inputmode="numeric" aria-label="Number of Basic Academic courses">
+            <div class="stepper-btns">
+              <button type="button" class="step-btn mix-btn" data-target="mixBasic" data-step="1" aria-label="More Basic Academic courses">▲</button>
+              <button type="button" class="step-btn mix-btn" data-target="mixBasic" data-step="-1" aria-label="Fewer Basic Academic courses">▼</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section">
       <h2>Soft preferences</h2>
       <div class="chip-row" role="group" aria-label="Soft preferences">
         <label class="chip pref"><input type="checkbox" name="pref" value="low-homework"><span>Light homework</span></label>
@@ -111,7 +158,7 @@
     </section>
 
     <div class="row">
-      <button id="recommend">Recommend Timetables <span aria-hidden="true">→</span></button>
+      <button id="recommend">Recommend Timetables <span class="cta-arrow" aria-hidden="true">→</span></button>
     </div>
 
     <div id="results"></div>

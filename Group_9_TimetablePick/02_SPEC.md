@@ -18,7 +18,9 @@
    (Exact threshold: PROPOSED — team to decide.)
 5. **Features (MoSCoW — PROPOSED)**
    - Must: preference input form · conflict-free check (code) · three timetable results ·
-     reason card per course (source: fictional syllabus / review tags)
+     reason card per course (source: fictional syllabus / review tags) ·
+     course mix — exact number of Major Elective / Major Required / General Education /
+     Basic Academic courses, blank = any (added 2026-11-29)
    - Should: show grading-satisfaction score (3-level, like KLUE) · highlight must-take
      courses · warn if no conflict-free timetable exists
    - Could: export timetable as image or text · filter by English-taught only

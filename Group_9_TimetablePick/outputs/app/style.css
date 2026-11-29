@@ -20,7 +20,8 @@ body {
   /* Bottom fade: white to 60%, light purple from 80% */
   background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 60%, var(--lavender) 80%, var(--lilac) 100%) fixed;
 }
-main { max-width: 1120px; margin: 40px auto 80px; padding: 0 20px; }
+/* position + z-index keep the app above the hero's fixed background layer */
+main { position: relative; z-index: 1; max-width: 1120px; margin: 40px auto 80px; padding: 0 20px; }
 h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.01em; }
 h2 { font-size: 16px; margin: 0 0 14px; color: var(--ink); }
 .sub { color: #6f6a65; margin: 0 0 24px; }
@@ -175,3 +176,60 @@ h2 { font-size: 16px; margin: 0 0 14px; color: var(--ink); }
 .cgrading { font-size: 13px; margin-top: 4px; }
 .stars { color: var(--crimson); letter-spacing: 2px; font-size: 14px; }
 .ctag { color: var(--muted); margin-top: 6px; font-size: 11.5px; }
+
+/* ── Course mix (number of courses per category) ─────────────── */
+.mix-row { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.mix-item { display: flex; flex-direction: column; gap: 6px; }
+.mix-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.mix-ko { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 4px; }
+.stepper input.mix-input::placeholder { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+.section-note { font-size: 13px; color: #6f6a65; margin: -6px 0 14px; }
+.section-note strong { color: var(--crimson); }
+
+/* ── Motion (2026-11-29): reveal, timetable fill, chip feel, number roll ── */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Results appear in order: condition chips → timetables → cards */
+.reveal { animation: revealUp .6s var(--ease-out) both; animation-delay: var(--reveal-delay, 0ms); }
+@keyframes revealUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+#results { scroll-margin-top: 24px; }
+
+/* Timetable blocks drop in one by one (must-take first) */
+.tt-grid .slot.filled { animation: dropIn .55s var(--ease-out) both; animation-delay: var(--drop-delay, 0ms); }
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-16px) scale(.94); }
+  70%  { opacity: 1; transform: translateY(2px) scale(1.01); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Chips: press, pop when selected, check mark fades in */
+.chip span { transition: background .15s, border-color .15s, color .15s, transform .12s; }
+.chip span:active { transform: scale(.95); }
+.chip input:checked + span { animation: chipPop .28s var(--ease-out); }
+@keyframes chipPop { 0% { transform: scale(.95); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.chip.pref input:checked + span::before { display: inline-block; animation: checkIn .25s var(--ease-out); }
+@keyframes checkIn { from { opacity: 0; transform: scale(.4) rotate(-20deg); } to { opacity: 1; transform: none; } }
+
+/* Must-take chips grow in and shrink out */
+.must-chip.chip-in { animation: chipIn .28s var(--ease-out); }
+.must-chip.chip-out { animation: chipOut .18s ease-in forwards; }
+@keyframes chipIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes chipOut { to { opacity: 0; transform: scale(.6); } }
+
+/* CTA arrow nudges right on hover */
+.cta-arrow { display: inline-block; transition: transform .2s var(--ease-out); }
+#recommend:hover .cta-arrow { transform: translateX(5px); }
+
+/* Numbers roll when changed with ▲ / ▼ */
+.stepper input.roll-up   { animation: rollUp .28s var(--ease-out); }
+.stepper input.roll-down { animation: rollDown .28s var(--ease-out); }
+@keyframes rollUp   { from { transform: translateY(8px);  opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes rollDown { from { transform: translateY(-8px); opacity: .2; } to { transform: none; opacity: 1; } }
+
+/* Respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .tt-grid .slot.filled, .chip input:checked + span, .chip.pref input:checked + span::before,
+  .must-chip.chip-in, .stepper input.roll-up, .stepper input.roll-down { animation: none !important; }
+  .chip span:active, #recommend:hover .cta-arrow { transform: none; }
+}

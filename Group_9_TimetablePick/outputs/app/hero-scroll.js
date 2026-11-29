@@ -75,8 +75,10 @@
     }
 
     // ── background parallax ──────────────────────────────────
+    // The background is fixed to the viewport (hero.css); it only drifts a
+    // little (max 40px) so it never shows an edge.
     if (bg) {
-      const bgShift = -(scrollY * PARALLAX_BG);
+      const bgShift = Math.max(-40, -(scrollY * PARALLAX_BG * 0.25));
       bg.style.transform = `translateY(${bgShift.toFixed(2)}px)`;
     }
   }
