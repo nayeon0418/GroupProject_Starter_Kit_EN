@@ -20,7 +20,7 @@ function usesFreeDays(course, freeDays) {
   return course.slots.some(s => freeDays.includes(s.day));
 }
 
-/** Score a course against the selected preferences (0–5). */
+/** Score a course against the selected preferences (0 to number of selected preferences). */
 function scoreCourse(course, prefs) {
   let score = 0;
   for (const p of prefs) {
@@ -162,7 +162,10 @@ function recommend() {
       card.innerHTML =
         `<div class="cid">${course.id}</div>` +
         `<div class="ctitle">${course.name} <span class="ccred">(${course.credits} cr)</span></div>` +
-        `<div class="cslots">📅 ${course.slots.map(s => s.day + " P${s.period}").join(", ")}</div>` +
+        `<div class="cslots">📅 ${course.slots.map(s => s.day + " P" + s.period).join(", ")}</div>` +
+        (course.review
+          ? `<div class="cworkload">📚 Workload: ${["", "Light", "Moderate", "Heavy"][course.review.workload]} (from ${course.review.count} reviews) · Assignments ${course.grading.assignment}% of grade (syllabus)</div>`
+          : "") +
         `<div class="cscore">Preference match: ${course.score} / ${prefs.length || "—"}</div>` +
         `<div class="ctag">🏷 ${course.tagSource}</div>` +
         `<div class="creview">💬 ${course.reviewSnippet}</div>` +
