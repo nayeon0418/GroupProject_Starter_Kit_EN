@@ -515,4 +515,7 @@ document.querySelector(".must-box").addEventListener("click", e => {
   if (e.target === e.currentTarget || e.target === mustChipsEl) mustInputEl.focus();
 });
 
+// On load, sync the hidden field with the (empty) chip list — browsers may restore old form values on reload
+renderMustChips();
+
 document.getElementById("recommend").addEventListener("click", recommend);

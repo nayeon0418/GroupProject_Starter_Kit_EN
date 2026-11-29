@@ -12,7 +12,9 @@ also taken from those screenshots. ADR-001 says fictional data only and no real 
 ## Decision
 - KEEP as in the listing: BUSS course code, course title, category (Major Required /
   Major Elective / Basic Academic Courses). This partly revises ADR-001 for these three fields only.
-- REPLACE: every instructor name with an alias "Instructor NN (fictional)". No real person's
+- REPLACE: every instructor name with a fictional name "Prof. … (fictional)" (93 names made by a
+  team member, 2026-11-29; checked by script: no duplicates and no match with the original
+  instructor names in the syllabus file). Earlier aliases "Instructor NN" were replaced in order. No real person's
   name enters data/courses.js.
 - FICTIONAL (already synthetic in the file): sections, schedules, language, grading weights,
   grading method, Y/N assessment indicators. All GENE courses are fully fictional.

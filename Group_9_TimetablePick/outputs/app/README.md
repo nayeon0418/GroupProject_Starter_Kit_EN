@@ -16,16 +16,17 @@ DEMO DATA · Business School + general education (ADR-004) · see "About the dat
 
 ## What this demo shows
 - Hard constraints: free days, credit range (typed or ▲/▼), must-take courses (course code or section ID, shown as chips).
-- Course mix: exact number of Major Elective / Major Required / General Education / Basic Academic courses (blank = any).
+- Course mix: exact number of Major Elective / Major Required / General Education / Basic Academic courses,
+  plus an English-taught count across all types (ADR-006); blank = any.
 - Conflict-free assembly in code: no two courses share a day+period; never two sections of the same course.
 - Preference scoring: each matching preference tag adds 1 point; courses are picked by score.
 - Up to three distinct timetables, shown two per row.
-- Reason cards: instructor (fictional alias), matching preference chips, workload (reviews) + assignment weight (syllabus),
+- Reason cards: instructor (fictional name), matching preference chips, workload (reviews) + assignment weight (syllabus),
   review summary and quote, grading-satisfaction stars, tag source.
 
 ## About the data (ADR-005)
 - BUSS course codes, titles and categories come from the Fall 2026 registration listing.
-- Everything else is fictional: instructors (aliases), sections, schedules, language, grading, and all reviews
+- Everything else is fictional: instructors (fictional names), sections, schedules, language, grading, and all reviews
   (KLUE-style, not real KLUE data). GENE courses are entirely fictional.
 - Tags are computed by code from the syllabus and review files; a team member must check them (ADR-003) — NOT DONE yet.
 

@@ -3,7 +3,7 @@
 // (review original: evidence/reviews/. Syllabus original stays LOCAL ONLY, not in git — it contains
 //  real instructor names; see .gitignore and ADR-005.)
 // BUSS course codes, titles and categories are taken from the Fall 2026 registration listing (ADR-005).
-// Everything else is FICTIONAL: instructors (aliases), sections, schedules, language, grading,
+// Everything else is FICTIONAL: instructors (fictional names, ADR-005), sections, schedules, language, grading,
 // and ALL reviews, ratings and review-based tags (not real KLUE data). GENE courses are entirely fictional.
 // Tag rules: ADR-005 (low-homework = review workload 1/3). A team member must check tags (ADR-003).
 // The app recommends timetables ONLY from this list.
@@ -24,7 +24,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 01 (fictional)",
+  "professor": "Prof. Daniel Kim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -79,7 +79,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 01 (fictional)",
+  "professor": "Prof. Daniel Kim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -134,7 +134,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 02 (fictional)",
+  "professor": "Prof. James Park (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -189,7 +189,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 02 (fictional)",
+  "professor": "Prof. James Park (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -244,7 +244,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 01 (fictional)",
+  "professor": "Prof. Daniel Kim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -299,7 +299,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 01 (fictional)",
+  "professor": "Prof. Daniel Kim (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -354,7 +354,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 03 (fictional)",
+  "professor": "Prof. Andrew Lee (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -409,7 +409,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 03 (fictional)",
+  "professor": "Prof. Andrew Lee (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -464,7 +464,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 04 (fictional)",
+  "professor": "Prof. David Choi (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -519,7 +519,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 05 (fictional)",
+  "professor": "Prof. Michael Jung (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -574,7 +574,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 06 (fictional)",
+  "professor": "Prof. Sarah Han (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -629,7 +629,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 07 (fictional)",
+  "professor": "Prof. Emily Kang (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -684,7 +684,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 08 (fictional)",
+  "professor": "Prof. Kevin Yoon (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -739,7 +739,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 09 (fictional)",
+  "professor": "Prof. Brian Shin (fictional)",
   "category": "Major Required",
   "language": "English",
   "grading": {
@@ -794,7 +794,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 10 (fictional)",
+  "professor": "Prof. Jason Lim (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -849,7 +849,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 11 (fictional)",
+  "professor": "Prof. Sophia Oh (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -904,7 +904,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 12 (fictional)",
+  "professor": "Prof. Rachel Seo (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -959,7 +959,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 13 (fictional)",
+  "professor": "Prof. Eric Song (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -1014,7 +1014,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 14 (fictional)",
+  "professor": "Prof. Grace Kwon (fictional)",
   "category": "Major Required",
   "language": "English",
   "grading": {
@@ -1069,7 +1069,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 15 (fictional)",
+  "professor": "Prof. Thomas Baek (fictional)",
   "category": "Major Required",
   "language": "English",
   "grading": {
@@ -1124,7 +1124,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 16 (fictional)",
+  "professor": "Prof. Alice Moon (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -1179,7 +1179,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 15 (fictional)",
+  "professor": "Prof. Thomas Baek (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -1234,7 +1234,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 16 (fictional)",
+  "professor": "Prof. Alice Moon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -1289,7 +1289,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 17 (fictional)",
+  "professor": "Prof. John Hong (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -1344,7 +1344,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 18 (fictional)",
+  "professor": "Prof. Olivia Cho (fictional)",
   "category": "Major Required",
   "language": "English",
   "grading": {
@@ -1399,7 +1399,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 19 (fictional)",
+  "professor": "Prof. Peter Hwang (fictional)",
   "category": "Major Required",
   "language": "English",
   "grading": {
@@ -1454,7 +1454,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 20 (fictional)",
+  "professor": "Prof. Julia Ahn (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -1509,7 +1509,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 20 (fictional)",
+  "professor": "Prof. Julia Ahn (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -1564,7 +1564,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 21 (fictional)",
+  "professor": "Prof. Ryan Jang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -1619,7 +1619,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 21 (fictional)",
+  "professor": "Prof. Ryan Jang (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -1674,7 +1674,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 22 (fictional)",
+  "professor": "Prof. Hannah Yoo (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -1729,7 +1729,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 22 (fictional)",
+  "professor": "Prof. Hannah Yoo (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -1784,7 +1784,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 23 (fictional)",
+  "professor": "Prof. Steven Jeon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -1839,7 +1839,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 23 (fictional)",
+  "professor": "Prof. Steven Jeon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -1894,7 +1894,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 24 (fictional)",
+  "professor": "Prof. Amy Bae (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -1949,7 +1949,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 24 (fictional)",
+  "professor": "Prof. Amy Bae (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2004,7 +2004,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 25 (fictional)",
+  "professor": "Prof. Christopher Nam (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2059,7 +2059,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 26 (fictional)",
+  "professor": "Prof. Laura Ryu (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -2114,7 +2114,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 25 (fictional)",
+  "professor": "Prof. Christopher Nam (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2169,7 +2169,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 27 (fictional)",
+  "professor": "Prof. Paul Min (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2224,7 +2224,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 27 (fictional)",
+  "professor": "Prof. Paul Min (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2279,7 +2279,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 28 (fictional)",
+  "professor": "Prof. Jessica Son (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2334,7 +2334,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 28 (fictional)",
+  "professor": "Prof. Jessica Son (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2389,7 +2389,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 29 (fictional)",
+  "professor": "Prof. Robert Cha (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2444,7 +2444,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 30 (fictional)",
+  "professor": "Prof. Emma Yang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -2499,7 +2499,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 31 (fictional)",
+  "professor": "Prof. Alex Koo (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2554,7 +2554,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 32 (fictional)",
+  "professor": "Prof. Chloe Ha (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2609,7 +2609,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 33 (fictional)",
+  "professor": "Prof. Matthew Na (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -2664,7 +2664,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 32 (fictional)",
+  "professor": "Prof. Chloe Ha (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2719,7 +2719,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 21 (fictional)",
+  "professor": "Prof. Ryan Jang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -2774,7 +2774,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 21 (fictional)",
+  "professor": "Prof. Ryan Jang (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -2829,7 +2829,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 34 (fictional)",
+  "professor": "Prof. Jiwon Kim (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -2884,7 +2884,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 35 (fictional)",
+  "professor": "Prof. Minjun Park (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -2939,7 +2939,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 36 (fictional)",
+  "professor": "Prof. Seoyeon Lee (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -2994,7 +2994,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 37 (fictional)",
+  "professor": "Prof. Hyunwoo Choi (fictional)",
   "category": "Major Required",
   "language": "English",
   "grading": {
@@ -3049,7 +3049,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 38 (fictional)",
+  "professor": "Prof. Jihoon Jung (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -3104,7 +3104,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 39 (fictional)",
+  "professor": "Prof. Yuna Han (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -3159,7 +3159,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 40 (fictional)",
+  "professor": "Prof. Seungmin Kang (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3214,7 +3214,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 40 (fictional)",
+  "professor": "Prof. Seungmin Kang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -3269,7 +3269,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 04 (fictional)",
+  "professor": "Prof. David Choi (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3324,7 +3324,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 41 (fictional)",
+  "professor": "Prof. Sujin Yoon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3379,7 +3379,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 04 (fictional)",
+  "professor": "Prof. David Choi (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -3434,7 +3434,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 42 (fictional)",
+  "professor": "Prof. Donghyun Shin (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3489,7 +3489,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 43 (fictional)",
+  "professor": "Prof. Eunji Lim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3544,7 +3544,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 42 (fictional)",
+  "professor": "Prof. Donghyun Shin (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -3599,7 +3599,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 44 (fictional)",
+  "professor": "Prof. Jaehyun Oh (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3654,7 +3654,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 44 (fictional)",
+  "professor": "Prof. Jaehyun Oh (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3709,7 +3709,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 45 (fictional)",
+  "professor": "Prof. Hyejin Seo (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3764,7 +3764,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 45 (fictional)",
+  "professor": "Prof. Hyejin Seo (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3819,7 +3819,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 46 (fictional)",
+  "professor": "Prof. Junho Song (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -3874,7 +3874,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 47 (fictional)",
+  "professor": "Prof. Minseo Kwon (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -3929,7 +3929,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 46 (fictional)",
+  "professor": "Prof. Junho Song (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -3984,7 +3984,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 48 (fictional)",
+  "professor": "Prof. Taeyoung Baek (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4039,7 +4039,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 48 (fictional)",
+  "professor": "Prof. Taeyoung Baek (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4094,7 +4094,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 49 (fictional)",
+  "professor": "Prof. Seojin Moon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4149,7 +4149,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 49 (fictional)",
+  "professor": "Prof. Seojin Moon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4204,7 +4204,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 50 (fictional)",
+  "professor": "Prof. Yeonwoo Hong (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4259,7 +4259,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 50 (fictional)",
+  "professor": "Prof. Yeonwoo Hong (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4314,7 +4314,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 10 (fictional)",
+  "professor": "Prof. Jason Lim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4369,7 +4369,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 10 (fictional)",
+  "professor": "Prof. Jason Lim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4424,7 +4424,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 51 (fictional)",
+  "professor": "Prof. Jisoo Cho (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4479,7 +4479,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 52 (fictional)",
+  "professor": "Prof. Youngho Hwang (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4534,7 +4534,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 53 (fictional)",
+  "professor": "Prof. Daeun Ahn (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4589,7 +4589,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 07 (fictional)",
+  "professor": "Prof. Emily Kang (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4644,7 +4644,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 08 (fictional)",
+  "professor": "Prof. Kevin Yoon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4699,7 +4699,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 07 (fictional)",
+  "professor": "Prof. Emily Kang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4754,7 +4754,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 54 (fictional)",
+  "professor": "Prof. Sungmin Jang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4809,7 +4809,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 54 (fictional)",
+  "professor": "Prof. Sungmin Jang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4864,7 +4864,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 55 (fictional)",
+  "professor": "Prof. Hyerin Yoo (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -4919,7 +4919,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 56 (fictional)",
+  "professor": "Prof. Sangwoo Jeon (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -4974,7 +4974,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 55 (fictional)",
+  "professor": "Prof. Hyerin Yoo (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5029,7 +5029,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 57 (fictional)",
+  "professor": "Prof. Jihye Bae (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5084,7 +5084,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 57 (fictional)",
+  "professor": "Prof. Jihye Bae (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5139,7 +5139,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 58 (fictional)",
+  "professor": "Prof. Jaemin Nam (fictional)",
   "category": "Major Required",
   "language": "English",
   "grading": {
@@ -5194,7 +5194,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 59 (fictional)",
+  "professor": "Prof. Soyeon Ryu (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -5249,7 +5249,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 60 (fictional)",
+  "professor": "Prof. Hyunseok Min (fictional)",
   "category": "Major Required",
   "language": "Korean",
   "grading": {
@@ -5304,7 +5304,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 61 (fictional)",
+  "professor": "Prof. Yejin Son (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5359,7 +5359,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 61 (fictional)",
+  "professor": "Prof. Yejin Son (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5414,7 +5414,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 32 (fictional)",
+  "professor": "Prof. Chloe Ha (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5469,7 +5469,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 62 (fictional)",
+  "professor": "Prof. Dongwoo Cha (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -5524,7 +5524,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 32 (fictional)",
+  "professor": "Prof. Chloe Ha (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5579,7 +5579,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 63 (fictional)",
+  "professor": "Prof. Nayeon Yang (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5634,7 +5634,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 63 (fictional)",
+  "professor": "Prof. Nayeon Yang (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -5689,7 +5689,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 34 (fictional)",
+  "professor": "Prof. Jiwon Kim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5744,7 +5744,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 34 (fictional)",
+  "professor": "Prof. Jiwon Kim (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5799,7 +5799,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 64 (fictional)",
+  "professor": "Prof. Seungho Koo (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5854,7 +5854,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 64 (fictional)",
+  "professor": "Prof. Seungho Koo (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -5909,7 +5909,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 51 (fictional)",
+  "professor": "Prof. Jisoo Cho (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -5964,7 +5964,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 51 (fictional)",
+  "professor": "Prof. Jisoo Cho (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -6019,7 +6019,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 65 (fictional)",
+  "professor": "Prof. Jieun Ha (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6074,7 +6074,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 65 (fictional)",
+  "professor": "Prof. Jieun Ha (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6129,7 +6129,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 46 (fictional)",
+  "professor": "Prof. Junho Song (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6184,7 +6184,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 46 (fictional)",
+  "professor": "Prof. Junho Song (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -6239,7 +6239,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 66 (fictional)",
+  "professor": "Prof. Minho Na (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6294,7 +6294,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 66 (fictional)",
+  "professor": "Prof. Minho Na (fictional)",
   "category": "Major Elective",
   "language": "English",
   "grading": {
@@ -6349,7 +6349,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 66 (fictional)",
+  "professor": "Prof. Minho Na (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6404,7 +6404,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 66 (fictional)",
+  "professor": "Prof. Minho Na (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6459,7 +6459,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 67 (fictional)",
+  "professor": "Prof. William Bennett (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6514,7 +6514,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 67 (fictional)",
+  "professor": "Prof. William Bennett (fictional)",
   "category": "Major Elective",
   "language": "Korean",
   "grading": {
@@ -6569,7 +6569,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 68 (fictional)",
+  "professor": "Prof. Emily Carter (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -6624,7 +6624,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 69 (fictional)",
+  "professor": "Prof. Oliver Hayes (fictional)",
   "category": "Basic Academic Courses",
   "language": "English",
   "grading": {
@@ -6679,7 +6679,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 63 (fictional)",
+  "professor": "Prof. Nayeon Yang (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -6734,7 +6734,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 27 (fictional)",
+  "professor": "Prof. Paul Min (fictional)",
   "category": "Basic Academic Courses",
   "language": "English",
   "grading": {
@@ -6789,7 +6789,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 70 (fictional)",
+  "professor": "Prof. Charlotte Reed (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -6844,7 +6844,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 71 (fictional)",
+  "professor": "Prof. Ethan Morgan (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -6899,7 +6899,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 12 (fictional)",
+  "professor": "Prof. Rachel Seo (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -6954,7 +6954,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 12 (fictional)",
+  "professor": "Prof. Rachel Seo (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -7009,7 +7009,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 72 (fictional)",
+  "professor": "Prof. Amelia Brooks (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -7064,7 +7064,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 01 (fictional)",
+  "professor": "Prof. Daniel Kim (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -7119,7 +7119,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 73 (fictional)",
+  "professor": "Prof. Henry Mitchell (fictional)",
   "category": "Basic Academic Courses",
   "language": "Korean",
   "grading": {
@@ -7174,7 +7174,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 74 (fictional)",
+  "professor": "Prof. Isabella Foster (fictional)",
   "category": "General Education",
   "language": "English",
   "grading": {
@@ -7229,7 +7229,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 75 (fictional)",
+  "professor": "Prof. Lucas Turner (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7284,7 +7284,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 76 (fictional)",
+  "professor": "Prof. Evelyn Parker (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7339,7 +7339,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 77 (fictional)",
+  "professor": "Prof. Benjamin Clarke (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7394,7 +7394,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 78 (fictional)",
+  "professor": "Prof. Mia Collins (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7449,7 +7449,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 79 (fictional)",
+  "professor": "Prof. Samuel Wright (fictional)",
   "category": "General Education",
   "language": "English",
   "grading": {
@@ -7504,7 +7504,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 80 (fictional)",
+  "professor": "Prof. Abigail Scott (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7559,7 +7559,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 81 (fictional)",
+  "professor": "Prof. Nathan Cooper (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7614,7 +7614,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 82 (fictional)",
+  "professor": "Prof. Elizabeth Hughes (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7669,7 +7669,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 83 (fictional)",
+  "professor": "Prof. Jack Anderson (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7724,7 +7724,7 @@ window.COURSES = [
     "period": 4
    }
   ],
-  "professor": "Instructor 84 (fictional)",
+  "professor": "Prof. Victoria Bell (fictional)",
   "category": "General Education",
   "language": "English",
   "grading": {
@@ -7779,7 +7779,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 85 (fictional)",
+  "professor": "Prof. Alexander Ross (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7834,7 +7834,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 86 (fictional)",
+  "professor": "Prof. Natalie Wood (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7889,7 +7889,7 @@ window.COURSES = [
     "period": 2
    }
   ],
-  "professor": "Instructor 87 (fictional)",
+  "professor": "Prof. Adam Sullivan (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7944,7 +7944,7 @@ window.COURSES = [
     "period": 5
    }
   ],
-  "professor": "Instructor 88 (fictional)",
+  "professor": "Prof. Caroline Evans (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -7999,7 +7999,7 @@ window.COURSES = [
     "period": 6
    }
   ],
-  "professor": "Instructor 89 (fictional)",
+  "professor": "Prof. Jonathan Miller (fictional)",
   "category": "General Education",
   "language": "English",
   "grading": {
@@ -8054,7 +8054,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 90 (fictional)",
+  "professor": "Prof. Rebecca Hall (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -8109,7 +8109,7 @@ window.COURSES = [
     "period": 1
    }
   ],
-  "professor": "Instructor 91 (fictional)",
+  "professor": "Prof. Charles Wilson (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -8164,7 +8164,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 92 (fictional)",
+  "professor": "Prof. Lucy Adams (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {
@@ -8219,7 +8219,7 @@ window.COURSES = [
     "period": 3
    }
   ],
-  "professor": "Instructor 93 (fictional)",
+  "professor": "Prof. Nicholas Gray (fictional)",
   "category": "General Education",
   "language": "Korean",
   "grading": {

@@ -11,6 +11,7 @@
 | 3 | No conflict-free result | Select all five days as free; click Recommend | "No conflict-free timetable found. Try widening your constraints." — no empty grid shown | AC-03 |
 | 4 | Empty form | Leave everything at default (credits 9–18, no boxes, no must-take); click Recommend | "Please fill in at least one constraint or preference before recommending." | AC-04 |
 | 5 | Reason card shows tag source | Select Generous grading; click Recommend; read the first course card | Card shows tag source text (e.g., "review-based (fictional, N reviews) + syllabus: …"), a fictional representative review, and grading-satisfaction stars (1–3) | AC-05 |
+| 6 | Course mix with exact counts | Credits 9–18; Course mix: Major Elective 2, Major Required 1, English-taught 1; no other conditions; click Recommend. Then set Major Required 9 and click Recommend again | Run 1: condition chips show "Major Elective × 2", "Major Required × 1", "English-taught × 1"; every timetable has exactly 2 Major Elective, exactly 1 Major Required and exactly 1 English course (check the card line "… · Major Elective · English · …"). Run 2: message "Only 8 Major Required courses fit your free days, but you set 9." | — (SPEC Must: course mix; no AC yet) |
 
 ## Score history
 | Date | Version | Score | Failed # and why (one line each) |

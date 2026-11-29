@@ -17,7 +17,7 @@
 | T-10 | Course mix: number of courses per type | UNASSIGNED (+ agent) | UNASSIGNED | done | — (no AC yet) | outputs/app/, 02_SPEC.md |
 | T-11 | Apply UI revision doc + recolor hero + motion | UNASSIGNED (+ agent) | UNASSIGNED | done | — | outputs/app/ |
 | T-12 | English-taught as a course-mix count (ADR-006) | UNASSIGNED (+ agent) | UNASSIGNED | done | — | outputs/app/, ADR-006 |
-| T-13 | Replace instructor aliases with 93 fictional names | UNASSIGNED | UNASSIGNED | todo — names being prepared by a team member | — | data/courses.js, ADR-005 |
+| T-13 | Replace instructor aliases with 93 fictional names | UNASSIGNED | UNASSIGNED | done (names made by a team member; overlap check by script) | — | data/courses.js, ADR-005 |
 
 ## On hold (PROPOSED)
 - Timetable image/text export · Could, not Must · revisit if core tasks are done before week 4.
