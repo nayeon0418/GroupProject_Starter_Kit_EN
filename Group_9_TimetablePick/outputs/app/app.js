@@ -44,6 +44,27 @@ function totalCredits(list) {
   return list.reduce((s, c) => s + c.credits, 0);
 }
 
+/** Course code without section ("BUSS205-02" → "BUSS205"). */
+function codeOf(c) {
+  return (c.code || c.id).toUpperCase();
+}
+
+/** Escape text before putting it into HTML. */
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+const PREF_LABELS = {
+  "low-homework": "Light homework",
+  "no-team-project": "No team projects",
+  "generous-grading": "Generous grading",
+  "ai-allowed": "AI-friendly",
+  "english-taught": "English-taught",
+  "no-midterm": "No midterm",
+  "absolute-grading": "Absolute grading"
+};
+const DAY_NAMES = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday" };
+
 // ── Main recommendation logic ────────────────────────────────────────────────
 
 function recommend() {
@@ -51,6 +72,7 @@ function recommend() {
   normalizeCredits(document.activeElement);   // clamp typed credit values before reading them
   const creditMin = parseInt(document.getElementById("creditMin").value);
   const creditMax = parseInt(document.getElementById("creditMax").value);
+  commitMustInput();                          // turn any text still in the box into chips
   const mustTakeRaw = document.getElementById("mustTake").value.trim();
   const mustTakeIds = mustTakeRaw ? mustTakeRaw.split(",").map(s => s.trim().toUpperCase()).filter(Boolean) : [];
   const prefs = [...document.querySelectorAll('input[name="pref"]:checked')].map(el => el.value);
@@ -64,7 +86,6 @@ function recommend() {
   }
 
   // Validate must-take entries: a full section ID ("ECON107-01") or a course code ("ECON107")
-  const codeOf = c => (c.code || c.id).toUpperCase();
   const sectionsFor = token => window.COURSES.filter(c => c.id.toUpperCase() === token || codeOf(c) === token);
   const badIds = mustTakeIds.filter(token => sectionsFor(token).length === 0);
   if (badIds.length > 0) {
@@ -146,39 +167,72 @@ function recommend() {
   }
 
   // Render results
+  // 1) Active-condition chips above the results
+  const filterChips = [
+    ...freeDays.map(d => `No ${DAY_NAMES[d]} classes`),
+    `${creditMin} – ${creditMax} Credits`,
+    ...mustScore.map(c => `Must: ${codeOf(c)}`),
+    ...prefs.map(p => PREF_LABELS[p] || p)
+  ];
+  out.innerHTML =
+    `<div class="active-filters" aria-label="Active conditions">${filterChips.map(t => `<span class="filter-chip">${esc(t)}</span>`).join("")}</div>` +
+    `<div class="tt-results"></div>`;
+  const resultsGrid = out.querySelector(".tt-results");
+
+  // 2) Timetables, two per row, each followed by its reason cards
   timetables.forEach((courses, idx) => {
     const block = document.createElement("div");
     block.className = "timetable-block";
     const totalCr = totalCredits(courses);
-    block.innerHTML = `<h3>Option ${idx + 1} <span class="credit-badge">${totalCr} credits</span></h3>`;
+    block.innerHTML =
+      `<div class="block-head"><h3>Option ${idx + 1}</h3><span class="credit-badge">${totalCr} credits</span></div>` +
+      `<div class="legend"><span class="lg must"></span>Must-take <span class="lg general"></span>Other courses</div>`;
 
-    const grid = buildGrid(courses);
-    block.appendChild(grid);
+    const scroll = document.createElement("div");
+    scroll.className = "tt-scroll";
+    scroll.appendChild(buildGrid(courses, mustCodes));
+    block.appendChild(scroll);
+
+    const cardsTitle = document.createElement("h4");
+    cardsTitle.className = "cards-title";
+    cardsTitle.textContent = "Why these courses";
+    block.appendChild(cardsTitle);
 
     // Reason cards
     for (const course of courses) {
+      const isMust = mustCodes.has(codeOf(course));
+      const matched = prefs.filter(p => course.tags[p]);
+      const sat = course.tags["grading-satisfaction"];
       const card = document.createElement("div");
-      card.className = "card" + (course.score === prefs.length && prefs.length > 0 ? " top-match" : "");
+      card.className = "card" + (isMust ? " must" : "") + (course.score === prefs.length && prefs.length > 0 ? " top-match" : "");
       card.innerHTML =
-        `<div class="cid">${course.id}</div>` +
-        `<div class="ctitle">${course.name} <span class="ccred">(${course.credits} cr)</span></div>` +
-        `<div class="cslots">📅 ${course.slots.map(s => s.day + " P" + s.period).join(", ")}</div>` +
-        (course.review
-          ? `<div class="cworkload">📚 Workload: ${["", "Light", "Moderate", "Heavy"][course.review.workload]} (from ${course.review.count} reviews) · Assignments ${course.grading.assignment}% of grade (syllabus)</div>`
+        `<div class="card-head">` +
+          `<div><div class="ctitle">${esc(course.name)}</div>` +
+          `<div class="cmeta">${esc(course.id)} · ${esc(course.professor)} · ${course.credits} credits · ${course.slots.map(s => s.day + " P" + s.period).join(", ")}</div></div>` +
+          (isMust ? `<span class="must-badge">Must-take</span>` : "") +
+        `</div>` +
+        (matched.length
+          ? `<div class="pref-chips">${matched.map(p => `<span class="pref-chip">✓ ${esc(PREF_LABELS[p] || p)}</span>`).join("")}</div>`
           : "") +
         `<div class="cscore">Preference match: ${course.score} / ${prefs.length || "—"}</div>` +
-        `<div class="ctag">🏷 ${course.tagSource}</div>` +
-        `<div class="creview">💬 ${course.reviewSnippet}</div>` +
-        `<div class="cgrading">Grading satisfaction (fictional KLUE-style): ${"★".repeat(course.tags["grading-satisfaction"])}${"☆".repeat(3 - course.tags["grading-satisfaction"])}</div>`;
+        (course.review
+          ? `<div class="cworkload">📚 Workload: ${["", "Light", "Moderate", "Heavy"][course.review.workload]} (from ${course.review.count} reviews) · Assignments ${course.grading.assignment}% of grade (syllabus)</div>` +
+            `<div class="creason">${esc(course.review.summary)}</div>`
+          : "") +
+        (course.reviewSnippet ? `<blockquote class="creview">“${esc(course.reviewSnippet)}”</blockquote>` : "") +
+        (sat
+          ? `<div class="cgrading">Grading satisfaction <span class="stars" aria-label="${sat} of 3">${"★".repeat(sat)}${"☆".repeat(3 - sat)}</span> <span class="muted">(fictional KLUE-style)</span></div>`
+          : "") +
+        `<div class="ctag">🏷 Source: ${esc(course.tagSource)}</div>`;
       block.appendChild(card);
     }
-    out.appendChild(block);
+    resultsGrid.appendChild(block);
   });
 }
 
 // ── Grid renderer ────────────────────────────────────────────────────────────
 
-function buildGrid(courses) {
+function buildGrid(courses, mustCodes = new Set()) {
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
   const periods = [1, 2, 3, 4, 5, 6];
   const lookup = {};
@@ -196,7 +250,11 @@ function buildGrid(courses) {
     const row = document.createElement("tr");
     row.innerHTML = `<td class="period-label">P${p}</td>` + days.map(d => {
       const c = lookup[d + p];
-      return c ? `<td class="slot filled" title="${c.name}">${c.id}</td>` : `<td class="slot"></td>`;
+      if (!c) return `<td class="slot"></td>`;
+      const kind = mustCodes.has(codeOf(c)) ? "must" : "general";
+      return `<td class="slot filled ${kind}" title="${esc(c.id + " · " + c.name + " · " + c.professor)}">` +
+        `<span class="cell-name">${esc(c.name)}</span>` +
+        `<span class="cell-prof">${esc(c.professor.replace(" (fictional)", ""))}</span></td>`;
     }).join("");
     table.appendChild(row);
   }
@@ -247,6 +305,62 @@ document.querySelectorAll(".step-btn").forEach(btn => {
     el.value = clampCredit(el.value, el === creditMinEl ? 9 : 18) + step;
     normalizeCredits(el);
   });
+});
+
+// ── Must-take chips (type a code, press Enter → crimson chip with ✕) ─────────
+
+const mustInputEl = document.getElementById("mustTakeInput");
+const mustHiddenEl = document.getElementById("mustTake");
+const mustChipsEl = document.getElementById("mustChips");
+const mustMsgEl = document.getElementById("mustMsg");
+const mustList = [];
+
+function renderMustChips() {
+  mustChipsEl.innerHTML = mustList.map((t, i) =>
+    `<span class="must-chip">${esc(t)}<button type="button" data-i="${i}" aria-label="Remove ${esc(t)}">✕</button></span>`
+  ).join("");
+  mustHiddenEl.value = mustList.join(",");   // recommend() reads this
+}
+
+function addMustTokens(text) {
+  const tokens = text.split(/[,\s]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+  const notFound = [];
+  for (const t of tokens) {
+    const exists = window.COURSES.some(c => c.id.toUpperCase() === t || codeOf(c) === t);
+    if (!exists) { notFound.push(t); continue; }
+    if (!mustList.includes(t)) mustList.push(t);
+  }
+  mustMsgEl.textContent = notFound.length ? `Course not found: ${notFound.join(", ")}` : "";
+  renderMustChips();
+}
+
+function commitMustInput() {
+  if (mustInputEl.value.trim()) {
+    addMustTokens(mustInputEl.value);
+    mustInputEl.value = "";
+  }
+}
+
+mustInputEl.addEventListener("keydown", e => {
+  if (e.isComposing) return;
+  if (e.key === "Enter" || e.key === ",") {
+    e.preventDefault();
+    commitMustInput();
+  } else if (e.key === "Backspace" && !mustInputEl.value && mustList.length) {
+    mustList.pop();
+    renderMustChips();
+  }
+});
+mustInputEl.addEventListener("blur", commitMustInput);
+mustChipsEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-i]");
+  if (!btn) return;
+  mustList.splice(Number(btn.dataset.i), 1);
+  renderMustChips();
+  mustInputEl.focus();
+});
+document.querySelector(".must-box").addEventListener("click", e => {
+  if (e.target === e.currentTarget || e.target === mustChipsEl) mustInputEl.focus();
 });
 
 document.getElementById("recommend").addEventListener("click", recommend);

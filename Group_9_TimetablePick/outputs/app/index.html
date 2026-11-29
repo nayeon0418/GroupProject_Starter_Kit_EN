@@ -53,30 +53,30 @@
       <h2>Hard constraints</h2>
 
       <div class="field">
-        <label>Free days (no class at all):</label>
-        <div class="checkrow">
-          <label><input type="checkbox" name="freeDay" value="Mon"> Mon</label>
-          <label><input type="checkbox" name="freeDay" value="Tue"> Tue</label>
-          <label><input type="checkbox" name="freeDay" value="Wed"> Wed</label>
-          <label><input type="checkbox" name="freeDay" value="Thu"> Thu</label>
-          <label><input type="checkbox" name="freeDay" value="Fri"> Fri</label>
+        <div class="field-label">Free days <span class="hint">no class at all on these days</span></div>
+        <div class="chip-row" role="group" aria-label="Free days">
+          <label class="chip"><input type="checkbox" name="freeDay" value="Mon"><span>Mon</span></label>
+          <label class="chip"><input type="checkbox" name="freeDay" value="Tue"><span>Tue</span></label>
+          <label class="chip"><input type="checkbox" name="freeDay" value="Wed"><span>Wed</span></label>
+          <label class="chip"><input type="checkbox" name="freeDay" value="Thu"><span>Thu</span></label>
+          <label class="chip"><input type="checkbox" name="freeDay" value="Fri"><span>Fri</span></label>
         </div>
       </div>
 
       <div class="field">
-        <label>Credit range: <span id="creditLabel">9 – 18</span></label>
+        <div class="field-label">Credits <span class="hint" id="creditLabel">9 – 18</span></div>
         <div class="stepper-row">
           <div class="stepper">
-            <span class="stepper-name">Min</span>
+            <span class="stepper-name">Min Credits</span>
             <input type="number" id="creditMin" min="1" max="21" step="1" value="9" inputmode="numeric" aria-label="Minimum credits">
             <div class="stepper-btns">
               <button type="button" class="step-btn" data-target="creditMin" data-step="1" aria-label="Increase minimum credits">▲</button>
               <button type="button" class="step-btn" data-target="creditMin" data-step="-1" aria-label="Decrease minimum credits">▼</button>
             </div>
           </div>
-          <span class="stepper-sep">–</span>
+          <span class="stepper-sep">~</span>
           <div class="stepper">
-            <span class="stepper-name">Max</span>
+            <span class="stepper-name">Max Credits</span>
             <input type="number" id="creditMax" min="1" max="21" step="1" value="18" inputmode="numeric" aria-label="Maximum credits">
             <div class="stepper-btns">
               <button type="button" class="step-btn" data-target="creditMax" data-step="1" aria-label="Increase maximum credits">▲</button>
@@ -87,26 +87,31 @@
       </div>
 
       <div class="field">
-        <label>Must-take courses (course code or section ID, comma-separated, e.g. BUSS205, BUSS211-02):</label>
-        <input type="text" id="mustTake" placeholder="e.g. BUSS205">
+        <label class="field-label" for="mustTakeInput">Must-take courses <span class="hint">course code or section ID — press Enter to add</span></label>
+        <div class="must-box">
+          <div id="mustChips" class="must-chips"></div>
+          <input type="text" id="mustTakeInput" placeholder="e.g. BUSS205, BUSS211-02" autocomplete="off">
+        </div>
+        <input type="hidden" id="mustTake">
+        <div id="mustMsg" class="field-msg" aria-live="polite"></div>
       </div>
     </section>
 
     <section class="form-section">
       <h2>Soft preferences</h2>
-      <div class="checkrow prefs">
-        <label><input type="checkbox" name="pref" value="low-homework"> Less homework</label>
-        <label><input type="checkbox" name="pref" value="no-team-project"> No team projects</label>
-        <label><input type="checkbox" name="pref" value="generous-grading"> Generous grading</label>
-        <label><input type="checkbox" name="pref" value="ai-allowed"> AI use allowed</label>
-        <label><input type="checkbox" name="pref" value="english-taught"> English-taught</label>
-        <label><input type="checkbox" name="pref" value="no-midterm"> No midterm</label>
-        <label><input type="checkbox" name="pref" value="absolute-grading"> Absolute grading</label>
+      <div class="chip-row" role="group" aria-label="Soft preferences">
+        <label class="chip pref"><input type="checkbox" name="pref" value="low-homework"><span>Light homework</span></label>
+        <label class="chip pref"><input type="checkbox" name="pref" value="no-team-project"><span>No team projects</span></label>
+        <label class="chip pref"><input type="checkbox" name="pref" value="generous-grading"><span>Generous grading</span></label>
+        <label class="chip pref"><input type="checkbox" name="pref" value="ai-allowed"><span>AI-friendly</span></label>
+        <label class="chip pref"><input type="checkbox" name="pref" value="english-taught"><span>English-taught</span></label>
+        <label class="chip pref"><input type="checkbox" name="pref" value="no-midterm"><span>No midterm</span></label>
+        <label class="chip pref"><input type="checkbox" name="pref" value="absolute-grading"><span>Absolute grading</span></label>
       </div>
     </section>
 
     <div class="row">
-      <button id="recommend">Recommend Timetables</button>
+      <button id="recommend">Recommend Timetables <span aria-hidden="true">→</span></button>
     </div>
 
     <div id="results"></div>
