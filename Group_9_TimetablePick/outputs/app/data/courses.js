@@ -1,6 +1,7 @@
 // DEMO DATA — Group 9 TimetablePick. Scope: Business School + general education (ADR-004).
 // Syllabus source: 강계서 데이터_경영+일반교양.xlsx · Review source: KLUE_reviews_fictional.xlsx
-// (originals kept in evidence/syllabi/ and evidence/reviews/).
+// (review original: evidence/reviews/. Syllabus original stays LOCAL ONLY, not in git — it contains
+//  real instructor names; see .gitignore and ADR-005.)
 // BUSS course codes, titles and categories are taken from the Fall 2026 registration listing (ADR-005).
 // Everything else is FICTIONAL: instructors (aliases), sections, schedules, language, grading,
 // and ALL reviews, ratings and review-based tags (not real KLUE data). GENE courses are entirely fictional.

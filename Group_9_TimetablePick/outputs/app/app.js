@@ -68,8 +68,17 @@ const CATEGORY_LABELS = {
   "Major Elective": "Major Elective",
   "Major Required": "Major Required",
   "General Education": "General Education",
-  "Basic Academic Courses": "Basic Academic"
+  "Basic Academic Courses": "Basic Academic",
+  "tag:english-taught": "English-taught"
 };
+
+/**
+ * Course-mix keys are either a category ("Major Elective") or a tag ("tag:english-taught").
+ * Tag keys are counted across categories: an English-taught course may be any category (ADR-006).
+ */
+function matchesMixKey(c, key) {
+  return key.startsWith("tag:") ? Boolean(c.tags[key.slice(4)]) : c.category === key;
+}
 
 // ── Course mix (exact number of courses per category; blank = any) ─────────
 
@@ -92,7 +101,7 @@ function readMix() {
 }
 
 function countCategory(list, cat) {
-  return list.filter(c => c.category === cat).length;
+  return list.filter(c => matchesMixKey(c, cat)).length;
 }
 
 // ── Main recommendation logic ────────────────────────────────────────────────
@@ -170,6 +179,25 @@ function recommend() {
   const fitsMix = list => Object.entries(mix).every(([cat, n]) => countCategory(list, cat) <= n);
   const meetsMix = list => Object.entries(mix).every(([cat, n]) => countCategory(list, cat) === n);
 
+  // Course-mix checks that can be answered before searching — give the exact reason
+  for (const [cat, n] of Object.entries(mix)) {
+    const available = new Set(eligible.filter(c => matchesMixKey(c, cat)).map(codeOf)).size;
+    if (available < n) {
+      out.innerHTML = `<p class="msg">Only ${available} ${esc(CATEGORY_LABELS[cat] || cat)} course${available === 1 ? "" : "s"} fit your free days, but you set ${n}. Lower the number or remove a free day.</p>`;
+      return;
+    }
+  }
+  // categories only: tag keys (English-taught) overlap with categories and would double-count
+  const minMixCredits = Object.entries(mix).filter(([k]) => !k.startsWith("tag:")).reduce((sum, [cat, n]) => {
+    // smallest possible credits for n different courses of this type
+    const perCourse = [...new Map(eligible.filter(c => matchesMixKey(c, cat)).map(c => [codeOf(c), c.credits])).values()].sort((a, b) => a - b);
+    return sum + perCourse.slice(0, n).reduce((s, x) => s + x, 0);
+  }, 0);
+  if (minMixCredits > creditMax) {
+    out.innerHTML = `<p class="msg">Your course mix needs at least ${minMixCredits} credits, but Max Credits is ${creditMax}. Lower a course count or raise Max Credits.</p>`;
+    return;
+  }
+
   // Build candidate pool: all eligible courses scored (other sections of must-take courses excluded)
   const pool = eligible
     .filter(c => !mustCodes.has(codeOf(c)))   // must-takes are already included
@@ -193,7 +221,7 @@ function recommend() {
     };
     // Phase 1: fill the course-mix numbers first (best preference score first)
     for (const candidate of pool) {
-      if (mix[candidate.category] !== undefined) tryAdd(candidate);
+      if (Object.keys(mix).some(k => matchesMixKey(candidate, k))) tryAdd(candidate);
     }
     // Phase 2: fill the remaining credits with any course (still never above a mix number)
     for (const candidate of pool) tryAdd(candidate);
@@ -260,7 +288,7 @@ function recommend() {
       card.innerHTML =
         `<div class="card-head">` +
           `<div><div class="ctitle">${esc(course.name)}</div>` +
-          `<div class="cmeta">${esc(course.id)} · ${esc(CATEGORY_LABELS[course.category] || course.category)} · ${esc(course.professor)} · ${course.credits} credits · ${course.slots.map(s => s.day + " P" + s.period).join(", ")}</div></div>` +
+          `<div class="cmeta">${esc(course.id)} · ${esc(CATEGORY_LABELS[course.category] || course.category)} · ${esc(course.language)} · ${esc(course.professor)} · ${course.credits} credits · ${course.slots.map(s => s.day + " P" + s.period).join(", ")}</div></div>` +
           (isMust ? `<span class="must-badge">Must-take</span>` : "") +
         `</div>` +
         (matched.length

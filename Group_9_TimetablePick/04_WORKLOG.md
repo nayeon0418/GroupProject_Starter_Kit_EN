@@ -40,3 +40,33 @@
 - Unconfirmed: who built the hero files (NEEDS CHECK); hero not linked to any
   task in 03_TASKS.md; Google Fonts needs internet vs. "no internet" rule in 00_HOME.md.
 - Next (who): team decides hero option — owner NEEDS CHECK.
+
+## 2026-11-28 → 2026-11-29 · Data, features, UI (agent-assisted)
+- Did:
+  - Credits: slider → number inputs with ▲/▼. Must-take accepts course code or section ID,
+    shown as removable chips; one section per course in any timetable.
+  - Scope limited to Business School + GE (ADR-004). data/courses.js replaced with 150 sections
+    from the syllabus Excel, instructors replaced by aliases, merged with fictional reviews
+    (ADR-005). "Less homework" uses review workload; cards show workload + assignment weight.
+  - New preferences: No midterm, Absolute grading. Fixed period label bug. No-result message
+    now matches AC-03 wording.
+  - 02_SPEC.md updated (user, Won't, AC-01, course mix). golden-tasks.md rewritten for new data.
+  - UI revision doc applied (palette, chips, two timetables per row, richer reason cards),
+    hero recolored and its background fixed so the hero content scrolls over it; motion added
+    (reduced-motion respected).
+  - Course mix (exact number per type) incl. Basic Academic; English-taught moved from
+    preferences to a course-mix count (ADR-006). Specific messages when the mix cannot fit.
+  - README, HOME, TASKS updated. Syllabus Excel with real instructor names kept local only
+    (.gitignore).
+- Checked (expected vs actual):
+  - Data files: 150/150 sections join between syllabus and review files; weights sum to 100%;
+    no duplicate IDs (script check).
+  - Course-mix rule: re-implemented in Python on the real data; tested cases gave 3 timetables
+    meeting the counts. This is NOT a run of the app itself.
+  - Browser: team member opened the app and reported credit steppers, UI revision, hero and
+    motion "work well" (2026-11-29). No console/syntax check (Node not installed).
+  - Golden tasks: NOT RUN.
+- Changed decision: ADR-004, ADR-005 (team approved), ADR-006 (whole-team approval NEEDS CHECK).
+- Not done: tag human check (ADR-003); golden tasks; no golden task covers course mix yet.
+- Next (who): T-13 — team member brings 93 fictional instructor names; then T-06 run golden
+  tasks — owner UNASSIGNED.

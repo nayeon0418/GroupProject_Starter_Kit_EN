@@ -43,8 +43,6 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
   function clamp01(v)     { return Math.max(0, Math.min(1, v)); }
 
-  // prefer CSS scroll-driven animations when supported
-  const supportsScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
 
   function onScroll() {
     const heroH   = hero.offsetHeight;

@@ -10,7 +10,8 @@
 2. **User:** KU Business School undergraduates choosing Business (BUSS) and general-education
    courses for the next semester (not other colleges, graduate or exchange students — ADR-004).
 3. **Main task:** a student enters hard constraints (free days, credit range, must-take
-   courses) and soft preferences (workload, grading, team projects, AI policy, language),
+   courses), a course mix (number of courses per type, English-taught count) and soft
+   preferences (workload, grading, team projects, AI policy, exams),
    and receives three conflict-free timetable options with a short reason for each course
    placement.
 4. **Success (a number — PROPOSED):** at least 3 of 5 test users choose one of the recommended
@@ -20,10 +21,12 @@
    - Must: preference input form · conflict-free check (code) · three timetable results ·
      reason card per course (source: fictional syllabus / review tags) ·
      course mix — exact number of Major Elective / Major Required / General Education /
-     Basic Academic courses, blank = any (added 2026-11-29)
+     Basic Academic courses, plus English-taught courses counted across types; blank = any
+     (added 2026-11-29; English-taught moved here from soft preferences — ADR-006)
    - Should: show grading-satisfaction score (3-level, like KLUE) · highlight must-take
      courses · warn if no conflict-free timetable exists
-   - Could: export timetable as image or text · filter by English-taught only
+   - Could: export timetable as image or text
+     (former "filter by English-taught only" is covered by the course-mix English-taught count)
    - Won't (this time): real KLUE data · login · push notifications ·
      other universities · other KU colleges/departments (ADR-004) · graduate courses
 6. **Out of scope:** real student data · live API calls to KLUE or KUPID · actual course

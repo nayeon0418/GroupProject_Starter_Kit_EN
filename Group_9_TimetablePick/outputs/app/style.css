@@ -233,3 +233,6 @@ h2 { font-size: 16px; margin: 0 0 14px; color: var(--ink); }
   .must-chip.chip-in, .stepper input.roll-up, .stepper input.roll-down { animation: none !important; }
   .chip span:active, #recommend:hover .cta-arrow { transform: none; }
 }
+/* English-taught is counted across types — set apart with a thin divider */
+.mix-item.mix-cross { padding-left: 24px; border-left: 1px dashed var(--lilac); }
+@media (max-width: 600px) { .mix-item.mix-cross { padding-left: 0; border-left: 0; } }

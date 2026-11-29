@@ -1,6 +1,6 @@
 # TimetablePick — HOME
 <!-- Group 9 · Korea University MIS Group Project · 2026-2 semester -->
-<!-- Status: initial workspace setup — 2026-11-26. No completed tasks yet. -->
+<!-- Status: updated 2026-11-29 — app runs on Business School data; golden tasks not run yet. -->
 
 ## Goal
 One line: Korea University students want a timetable that fits their schedule and matches
@@ -9,12 +9,14 @@ apps make them place courses by hand without using review or syllabus data.
 TimetablePick filters for conflicts, scores courses using syllabus features and review tags,
 and recommends three ready-to-use timetables with reasons.
 
-## Status (2026-11-26)
-Week 1. Workspace initialised. No app built yet. No tests run.
-Current task: T-01 — write one-page PRD in 02_SPEC.md.
+## Status (2026-11-29)
+App (KUration / TimetablePick) runs on Business School + general-education data: 150 sections,
+syllabus + fictional reviews (ADR-004, ADR-005). Course mix, UI revision and hero done.
+Golden tasks NOT RUN. Tag human check (ADR-003) NOT DONE.
+Current task: T-06 — run the five golden tasks.
 
 ## Current task
-T-01 — One-page PRD — owner: UNASSIGNED — reviewer: UNASSIGNED
+T-06 — Run golden tasks — owner: UNASSIGNED — reviewer: UNASSIGNED
 
 ## Team roles (PROPOSED — assign real names before first meeting)
 - Project lead: UNASSIGNED
@@ -34,5 +36,5 @@ T-01 — One-page PRD — owner: UNASSIGNED — reviewer: UNASSIGNED
 - Who did what: members/
 
 ## How to try the app
-Open outputs/app/index.html in a browser. No install, no internet, fictional courses only.
-(App not yet built — see T-05.)
+Open outputs/app/index.html in a browser. No install. Internet is used only for the Manrope
+font (falls back to the system font offline). Data: see outputs/app/README.md (ADR-005).

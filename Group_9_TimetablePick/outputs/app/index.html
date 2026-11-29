@@ -99,7 +99,7 @@
 
     <section class="form-section">
       <h2>Course mix</h2>
-      <p class="section-note">Set the number of <strong>courses</strong> (not credits) for each type — e.g. Major Elective 2 = two Major Elective courses. Leave “Any” to let us choose.</p>
+      <p class="section-note">Set the number of <strong>courses</strong> (not credits) for each type — e.g. Major Elective 2 = two Major Elective courses. Leave “Any” to let us choose. English-taught is counted across all types (an English course can also be a Major Elective).</p>
       <div class="mix-row">
         <div class="mix-item">
           <span class="mix-name">Major Elective <span class="mix-ko">전공선택</span></span>
@@ -141,6 +141,16 @@
             </div>
           </div>
         </div>
+        <div class="mix-item mix-cross">
+          <span class="mix-name">English-taught <span class="mix-ko">영어강의 · any type</span></span>
+          <div class="stepper">
+            <input type="number" id="mixEnglish" class="mix-input" data-category="tag:english-taught" min="0" max="8" step="1" placeholder="Any" inputmode="numeric" aria-label="Number of English-taught courses">
+            <div class="stepper-btns">
+              <button type="button" class="step-btn mix-btn" data-target="mixEnglish" data-step="1" aria-label="More English-taught courses">▲</button>
+              <button type="button" class="step-btn mix-btn" data-target="mixEnglish" data-step="-1" aria-label="Fewer English-taught courses">▼</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -151,7 +161,6 @@
         <label class="chip pref"><input type="checkbox" name="pref" value="no-team-project"><span>No team projects</span></label>
         <label class="chip pref"><input type="checkbox" name="pref" value="generous-grading"><span>Generous grading</span></label>
         <label class="chip pref"><input type="checkbox" name="pref" value="ai-allowed"><span>AI-friendly</span></label>
-        <label class="chip pref"><input type="checkbox" name="pref" value="english-taught"><span>English-taught</span></label>
         <label class="chip pref"><input type="checkbox" name="pref" value="no-midterm"><span>No midterm</span></label>
         <label class="chip pref"><input type="checkbox" name="pref" value="absolute-grading"><span>Absolute grading</span></label>
       </div>
