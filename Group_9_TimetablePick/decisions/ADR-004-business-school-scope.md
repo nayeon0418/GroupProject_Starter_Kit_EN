@@ -2,7 +2,7 @@
 
 ## Date and who decided
 2026-11-28 · Group 9 (decision reported by a team member during an agent session;
-names of who agreed: NEEDS CHECK)
+approved by the whole team on 2026-11-29, as reported by a team member)
 
 ## Decision
 The demo covers Business School (경영대학, BUSS) courses plus general-education courses only.

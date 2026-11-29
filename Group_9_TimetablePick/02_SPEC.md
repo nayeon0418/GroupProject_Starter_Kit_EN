@@ -7,8 +7,8 @@
 1. **Problem:** KU students build timetables by consulting three separate tools and still end
    up with schedule conflicts or unexpected workload because no tool combines schedule,
    syllabus, and review data.
-2. **User:** KU undergraduates choosing courses for the next semester (not graduate students,
-   not exchange students in this version).
+2. **User:** KU Business School undergraduates choosing Business (BUSS) and general-education
+   courses for the next semester (not other colleges, graduate or exchange students — ADR-004).
 3. **Main task:** a student enters hard constraints (free days, credit range, must-take
    courses) and soft preferences (workload, grading, team projects, AI policy, language),
    and receives three conflict-free timetable options with a short reason for each course
@@ -23,7 +23,7 @@
      courses · warn if no conflict-free timetable exists
    - Could: export timetable as image or text · filter by English-taught only
    - Won't (this time): real KLUE data · login · push notifications ·
-     other universities · graduate courses
+     other universities · other KU colleges/departments (ADR-004) · graduate courses
 6. **Out of scope:** real student data · live API calls to KLUE or KUPID · actual course
    registration.
 7. **Risks and assumptions:** fictional data may not reflect real course variety (NEEDS CHECK);
@@ -32,12 +32,13 @@
    a user-test plan before we build (evidence/user-test-plan.md).
 
 ## Inputs → Outputs
-Preference form (constraints + soft preferences) + fictional course catalogue →
+Preference form (constraints + soft preferences) + Business + GE course catalogue
+(real codes/titles, fictional details — ADR-005) →
 three labelled timetable grids with reason cards, or a "No conflict-free result" message.
 
 ## Acceptance criteria (PROPOSED — each must be checkable)
-- **AC-01:** student selects "no Monday class" and must-take course CS101 →
-  all three timetables show CS101 and no Monday slots are used.
+- **AC-01:** student selects "no Monday class" and must-take course BUSS205 →
+  all three timetables show one BUSS205 section and no Monday slots are used.
 - **AC-02:** student selects "less homework" preference →
   courses tagged `low-homework` rank higher than courses tagged `high-homework`.
 - **AC-03:** no conflict-free timetable exists for the given constraints →

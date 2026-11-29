@@ -2,7 +2,7 @@
 
 ## Date and who decided
 2026-11-28 · Group 9 (option (a) chosen by a team member during an agent session;
-names of who agreed: NEEDS CHECK)
+approved by the whole team on 2026-11-29, as reported by a team member)
 
 ## Context
 The syllabus dataset (강계서 데이터_경영+일반교양.xlsx) takes BUSS course codes, course titles

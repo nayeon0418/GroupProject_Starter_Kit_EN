@@ -1,15 +1,16 @@
 # Golden tasks — scored after every important change
 <!-- Group 9 · TimetablePick -->
-<!-- Written BEFORE building (T-04 rule). Test date to use: 2026-11-26. -->
-<!-- Status: NOT RUN — no app build yet. -->
+<!-- Written BEFORE building (T-04 rule). First version 2026-11-26 used the old 10 sample courses. -->
+<!-- Rewritten 2026-11-29 for the Business School dataset (ADR-004, ADR-005) — approved by the team (reported by a team member). -->
+<!-- Status: NOT RUN. -->
 
 | # | Task (what a user really does) | Input / action | Expected result | Linked AC |
 |---|---|---|---|---|
-| 1 | Normal preference match | Select "No Monday", preferences: low-homework + no-team-project; click Recommend | All three timetables show no Monday slots; courses with low-homework+no-team-project tags rank first | AC-01, AC-02 |
-| 2 | Must-take course included | Enter must-take: CS101; select no preferences; click Recommend | CS101 appears in every recommended timetable, no Monday slot conflict | AC-01 |
+| 1 | Normal preference match | Select free day: Mon; preferences: Less homework + No team projects; credits 9–18; click Recommend | All three timetables use no Monday slot; cards with both tags (score 2/2) come first; each card shows a "Workload: … · Assignments …% of grade" line | AC-01, AC-02 |
+| 2 | Must-take by course code, one section only | Select free day: Mon; must-take: BUSS205; no preferences; click Recommend | Every timetable contains exactly one BUSS205 section (BUSS205-01, -02 or -03 — none of them use Monday), never two sections of the same course, no Monday slot | AC-01 |
 | 3 | No conflict-free result | Select all five days as free; click Recommend | "No conflict-free timetable found. Try widening your constraints." — no empty grid shown | AC-03 |
-| 4 | Empty form | Click Recommend with no checkboxes and no must-take | "Please fill in at least one constraint or preference before recommending." | AC-04 |
-| 5 | Reason card shows tag source | Select generous-grading; click Recommend; read the first course card | Card shows tag source text (e.g., "syllabus-based: ...") and fictional grading satisfaction stars | AC-05 |
+| 4 | Empty form | Leave everything at default (credits 9–18, no boxes, no must-take); click Recommend | "Please fill in at least one constraint or preference before recommending." | AC-04 |
+| 5 | Reason card shows tag source | Select Generous grading; click Recommend; read the first course card | Card shows tag source text (e.g., "review-based (fictional, N reviews) + syllabus: …"), a fictional representative review, and grading-satisfaction stars (1–3) | AC-05 |
 
 ## Score history
 | Date | Version | Score | Failed # and why (one line each) |
