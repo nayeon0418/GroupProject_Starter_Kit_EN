@@ -291,6 +291,11 @@ function recommend() {
           `<div class="cmeta">${esc(course.id)} · ${esc(CATEGORY_LABELS[course.category] || course.category)} · ${esc(course.language)} · ${esc(course.professor)} · ${course.credits} credits · ${course.slots.map(s => s.day + " P" + s.period).join(", ")}</div></div>` +
           (isMust ? `<span class="must-badge">Must-take</span>` : "") +
         `</div>` +
+        (course.review
+          ? `<div class="crating"><span class="rstars" aria-label="${course.review.rating.toFixed(1)} out of 5 stars">` +
+              `<span class="rstars-bg">★★★★★</span><span class="rstars-fill" style="width:${Math.max(0, Math.min(100, course.review.rating / 5 * 100))}%">★★★★★</span></span>` +
+              ` <strong>${course.review.rating.toFixed(1)}</strong> <span class="muted">/ 5 · KLUE rating · ${course.review.count} reviews (fictional)</span></div>`
+          : "") +
         (matched.length
           ? `<div class="pref-chips">${matched.map(p => `<span class="pref-chip">✓ ${esc(PREF_LABELS[p] || p)}</span>`).join("")}</div>`
           : "") +

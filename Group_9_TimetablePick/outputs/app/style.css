@@ -174,6 +174,11 @@ h2 { font-size: 16px; margin: 0 0 14px; color: var(--ink); }
   border-radius: 0 8px 8px 0; font-style: italic; color: #4a4642; font-size: 13px;
 }
 .cgrading { font-size: 13px; margin-top: 4px; }
+.crating { font-size: 13px; margin: 6px 0 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.crating strong { color: var(--ink); }
+.rstars { position: relative; display: inline-block; font-size: 15px; letter-spacing: 2px; line-height: 1; }
+.rstars-bg { color: #D9D4CF; }
+.rstars-fill { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--crimson); }
 .stars { color: var(--crimson); letter-spacing: 2px; font-size: 14px; }
 .ctag { color: var(--muted); margin-top: 6px; font-size: 11.5px; }
 
