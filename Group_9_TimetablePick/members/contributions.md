@@ -16,6 +16,8 @@
 | up to 2026-11-29 | 강성빈 | 가상 클루평 제작 및 수정, 논의 서류 관리 | NEEDS CHECK | NEEDS CHECK |
 | up to 2026-11-29 | 주신영 | UI 디자인 수정안 검토, 논의 서류 관리 | NEEDS CHECK | NEEDS CHECK |
 | up to 2026-11-29 | 조유진 | 일정 관리 논의 | NEEDS CHECK | NEEDS CHECK |
+| date NEEDS CHECK | 강성빈 | 분류 기능 추가 제시 | NEEDS CHECK | NEEDS CHECK |
+| 2026-12-01 → 12-02 | team member (who: NEEDS CHECK) | Ran all six golden tasks | — | 6/6 pass (evidence/golden-tasks.md) |
 
 <!-- Planned, NOT STARTED as of 2026-11-29: 발표, 슬라이드 제작 — 조유진, 김민성. Add rows when work is done. -->
 | 2026-11-27 → 11-29 | (agent sessions — team member running them: NEEDS CHECK) | Gave instructions, supplied the syllabus Excel, review Excel, UI revision doc and 93 fictional names; tested in the browser | App code (credit steppers, must-take chips, one-section rule, course mix incl. English-taught count, UI revision, hero recolor, motion); data/courses.js conversion + review merge + name replacement; ADR-004/005/006 drafts; 02_SPEC.md and golden-tasks.md edits; README/HOME/TASKS/WORKLOG updates | Team member checked UI in the browser ("works well"); team approved ADR-004/005, SPEC edits and golden tasks; golden tasks NOT RUN; tag human check NOT DONE |

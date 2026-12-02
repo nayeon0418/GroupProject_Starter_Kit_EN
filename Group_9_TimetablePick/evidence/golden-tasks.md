@@ -2,7 +2,7 @@
 <!-- Group 9 · TimetablePick -->
 <!-- Written BEFORE building (T-04 rule). First version 2026-11-26 used the old 10 sample courses. -->
 <!-- Rewritten 2026-11-29 for the Business School dataset (ADR-004, ADR-005) — approved by the team (reported by a team member). -->
-<!-- Status: NOT RUN. -->
+<!-- Status: RUN 2026-12-01 → 12-02 — all six PASS (reported by a team member). -->
 
 | # | Task (what a user really does) | Input / action | Expected result | Linked AC |
 |---|---|---|---|---|
@@ -17,8 +17,9 @@
 | Date | Version | Score | Failed # and why (one line each) |
 |---|---|---|---|
 | — | — | NOT RUN | App not yet built |
+| 2026-12-01 → 12-02 | outputs/app at commit f4fccb2 | 6 / 6 PASS | none — all tasks ran as expected (run by a team member; who ran it: NEEDS CHECK) |
 
 ## Notes
-- Run all five tasks after every important change to outputs/app/.
+- Run all six tasks after every important change to outputs/app/.
 - If a golden task fails, record it here before fixing — do not update the expected result to match a wrong output.
 - Add a golden task for each new acceptance criterion added to 02_SPEC.md.

@@ -1,6 +1,6 @@
 # TimetablePick — HOME
 <!-- Group 9 · Korea University MIS Group Project · 2026-2 semester -->
-<!-- Status: updated 2026-11-29 — app runs on Business School data; golden tasks not run yet. -->
+<!-- Status: updated 2026-12-02 — golden tasks 6/6 pass. -->
 
 ## Goal
 One line: Korea University students want a timetable that fits their schedule and matches
@@ -9,14 +9,15 @@ apps make them place courses by hand without using review or syllabus data.
 TimetablePick filters for conflicts, scores courses using syllabus features and review tags,
 and recommends three ready-to-use timetables with reasons.
 
-## Status (2026-11-29)
+## Status (2026-12-02)
 App (KUration / TimetablePick) runs on Business School + general-education data: 150 sections,
-syllabus + fictional reviews (ADR-004, ADR-005). Course mix, UI revision and hero done.
-Golden tasks NOT RUN. Tag human check (ADR-003) NOT DONE.
-Current task: T-06 — run the five golden tasks.
+syllabus + fictional reviews (ADR-004, ADR-005). Course mix, UI revision, hero and KLUE rating
+stars done. Golden tasks: 6/6 PASS (2026-12-01 → 12-02, reported by a team member).
+Tag human check (ADR-003) NOT DONE.
+Current task: NEEDS CHECK — team to choose next (candidates: T-03 tag check, T-02 Lean Canvas, T-09 user test).
 
 ## Current task
-T-06 — Run golden tasks — owner: UNASSIGNED — reviewer: UNASSIGNED
+NEEDS CHECK — owner: UNASSIGNED — reviewer: UNASSIGNED
 
 ## Team roles (PROPOSED — assign real names before first meeting)
 - Project lead: UNASSIGNED

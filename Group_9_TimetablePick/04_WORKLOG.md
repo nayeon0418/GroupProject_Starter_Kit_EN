@@ -70,3 +70,13 @@
 - Not done: tag human check (ADR-003); golden tasks; no golden task covers course mix yet.
 - Next (who): T-13 — team member brings 93 fictional instructor names; then T-06 run golden
   tasks — owner UNASSIGNED.
+
+## 2026-11-30 → 12-02
+- Did: KLUE overall rating stars (partial fill, rating / 5, review count) added to each reason
+  card (commit f4fccb2). Team member records updated (강성빈: 분류 기능 추가 제시).
+- Checked (expected vs actual): golden tasks 1–6 run by a team member on 2026-12-01 → 12-02 —
+  all PASS as reported. Rating stars: headless Edge run showed the line on all 18 cards, no errors.
+- Changed decision: none.
+- Not done: tag human check (ADR-003); ADR-006 whole-team approval NEEDS CHECK; shared link not
+  yet updated to the latest version.
+- Next (who): team chooses next task (T-03 tag check / T-02 Lean Canvas / T-09 user test) — owner UNASSIGNED.
